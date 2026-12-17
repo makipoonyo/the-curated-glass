@@ -159,7 +159,7 @@
     .nav {
       position: absolute;
       top: 11px;
-      left: calc(50% - 53px);
+      left: 50%;
     }
 
     .nav__list {
@@ -572,7 +572,23 @@
     /* ===== Desktop only ===== */
     @media (min-width: 1025px) {
       .nav {
+        top: 30px;
         transform: translateX(-50%);
+      }
+
+      .lang {
+        top: 26px;
+      }
+
+      .hero {
+        height: 100vh;
+        min-height: 560px;
+      }
+
+      .hero__logo {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
       }
 
       .about__signature {
