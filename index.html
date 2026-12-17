@@ -524,6 +524,10 @@
     }
 
     /* ===== Section titles ===== */
+    .experience__title {
+      scroll-margin-top: 72px;
+    }
+
     .experience__title,
     .about__title,
     .partners__title {
@@ -657,13 +661,13 @@
         overflow: hidden;
         background: var(--color-wine);
         visibility: hidden;
-        transition: max-height var(--transition), visibility 0s linear 0.4s;
+        transition: max-height 0.8s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.8s;
       }
 
       .nav--open {
         max-height: 260px;
         visibility: visible;
-        transition: max-height var(--transition), visibility 0s;
+        transition: max-height 0.8s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
       }
 
       .nav__list {
@@ -884,11 +888,11 @@
       </h1>
     </section>
 
-    <section class="experience" id="experience" aria-labelledby="experience-heading">
+    <section class="experience" aria-labelledby="experience">
       <div class="experience__inner">
         <p class="experience__intro" data-i18n="exp.intro">A guided day through several of the Bay of Islands' finest local vineyards. Taste exceptional wines, meet the makers, and discover the stories behind each glass.</p>
 
-        <h2 class="experience__title" id="experience-heading" data-i18n="exp.heading">Experience</h2>
+        <h2 class="experience__title" id="experience" data-i18n="exp.heading">Experience</h2>
 
         <div class="experience__cards">
           <article class="card">
@@ -1005,6 +1009,63 @@
 
       window.matchMedia('(min-width: 1025px)').addEventListener('change', function (mq) {
         if (mq.matches) setOpen(false);
+      });
+    })();
+  </script>
+
+  <script>
+    /* Slow, eased scroll for the menu links. */
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var frame = null;
+
+      function stop() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = null;
+      }
+
+      function ease(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function glideTo(el) {
+        stop();
+        var from = window.scrollY;
+        var margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        var start = null;
+
+        function goal() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          return Math.max(0, Math.min(max, el.getBoundingClientRect().top + window.scrollY - margin));
+        }
+
+        var time = Math.min(2200, 1200 + Math.abs(goal() - from) * 0.3);
+
+        function step(now) {
+          if (start === null) start = now;
+          var t = Math.min(1, (now - start) / time);
+          window.scrollTo(0, from + (goal() - from) * ease(t));
+          frame = t < 1 ? requestAnimationFrame(step) : null;
+        }
+        frame = requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var el = document.getElementById(link.getAttribute('href').slice(1));
+          if (!el || reduce.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          history.pushState(null, '', link.getAttribute('href'));
+          el.setAttribute('tabindex', '-1');
+          el.style.outline = 'none';
+          el.focus({ preventScroll: true });
+          glideTo(el);
+        });
+      });
+
+      /* The visitor's own scrolling always wins. */
+      ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+        window.addEventListener(type, stop, { passive: true });
       });
     })();
   </script>
