@@ -62,8 +62,8 @@
       --space-hero-h: 756px;
       --space-intro-top: 103px;
       --space-intro-bottom: 86px;
-      --space-experience-bottom: 89px;
-      --space-about-top: 85px;
+      --space-title-top: 112px;
+      --space-title-bottom: 48px;
       --space-about-left: 117px;
       --space-about-bottom: 136px;
 
@@ -240,7 +240,7 @@
 
     /* ===== Experience ===== */
     .experience {
-      padding: var(--space-intro-top) 0 var(--space-experience-bottom);
+      padding: var(--space-intro-top) 0 0;
       background: var(--color-blush);
     }
 
@@ -302,7 +302,7 @@
 
     /* ===== About ===== */
     .about {
-      padding: var(--space-about-top) 0 0;
+      padding: var(--space-title-top) 0 0;
       background: var(--color-blush);
     }
 
@@ -328,7 +328,7 @@
       grid-column: 2;
       grid-row: 2;
       max-width: 520px;
-      margin-top: 28px;
+      margin-top: var(--space-title-bottom);
       padding-right: 24px;
       font-family: var(--font-text);
       font-weight: 300;
@@ -369,7 +369,7 @@
 
     /* ===== Partners ===== */
     .partners {
-      padding: 92px 0 var(--space-about-bottom);
+      padding: var(--space-title-top) 0 var(--space-about-bottom);
       background: var(--color-blush);
     }
 
@@ -392,7 +392,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      margin-top: 69px;
+      margin-top: var(--space-title-bottom);
       transform: translateX(-0.5px);
     }
 
@@ -583,7 +583,7 @@
     }
 
     .experience__title {
-      margin: var(--space-intro-bottom) 0 0;
+      margin: var(--space-title-top) 0 0;
       padding: 0 var(--space-gutter);
       font-size: var(--fs-display);
       line-height: var(--lh-display);
@@ -592,13 +592,7 @@
     }
 
     .experience__title + .experience__cards {
-      margin-top: 48px;
-    }
-
-    @media (max-width: 768px) {
-      .experience__title + .experience__cards {
-        margin-top: 32px;
-      }
+      margin-top: var(--space-title-bottom);
     }
 
     /* ===== Desktop only ===== */
@@ -648,8 +642,7 @@
         --space-card-gap: 30px;
         --space-intro-top: 73px;
         --space-intro-bottom: 61px;
-        --space-experience-bottom: 63px;
-        --space-about-top: 60px;
+        --space-title-top: 88px;
         --space-about-bottom: 97px;
       }
 
@@ -744,10 +737,6 @@
       .partners__item + .partners__item { margin-left: 64px; }
       .partners__name { font-size: 18px; }
 
-      .partners__list {
-        margin-top: 49px;
-      }
-
       .footer-nav__link {
         font-size: 19px;
         line-height: 46px;
@@ -769,8 +758,8 @@
         --space-card-gap: 24px;
         --space-intro-top: 56px;
         --space-intro-bottom: 48px;
-        --space-experience-bottom: 56px;
-        --space-about-top: 56px;
+        --space-title-top: 72px;
+        --space-title-bottom: 32px;
         --space-about-bottom: 72px;
       }
 
@@ -809,10 +798,6 @@
       }
 
       .about__text {
-        margin-top: 12px;
-      }
-
-      .about__text {
         padding-right: 0;
       }
 
@@ -835,10 +820,6 @@
         margin: 48px 0 0;
       }
 
-      .partners {
-        padding-top: 64px;
-      }
-
       .partners__title {
         height: auto;
       }
@@ -847,7 +828,6 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 32px 40px;
-        margin-top: 40px;
         padding: 0 40px;
         transform: none;
       }
