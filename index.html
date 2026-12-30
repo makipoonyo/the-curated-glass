@@ -71,6 +71,7 @@
 
       --container: 1440px;
       --transition: 0.4s ease;
+      --menu-fade: 0.35s ease;
     }
 
     *,
@@ -142,7 +143,8 @@
       margin: 0 auto;
     }
 
-    .header__toggle {
+    .header__toggle,
+    .nav__more {
       display: none;
     }
 
@@ -662,7 +664,7 @@
         --lh-body: 38px;
         --fs-display: 56px;
         --lh-display: 56px;
-        --space-hero-h: 538px;
+        --space-header-h: 56px;
         --logo-w: 94px;
         --space-gutter: 43px;
         --space-gutter-r: 42px;
@@ -682,78 +684,141 @@
       }
 
       .header {
-        background: transparent;
+        border-bottom: 1px solid var(--color-rule);
+        transition: border-color var(--menu-fade);
+      }
+
+      .header--open {
+        position: fixed;
+        border-bottom-color: transparent;
       }
 
       .header__toggle {
         position: absolute;
-        top: 10px;
-        right: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 6px;
-        width: 28px;
-        height: 28px;
+        z-index: 2;
+        top: 50%;
+        left: 10px;
+        display: block;
+        width: 44px;
+        height: 44px;
+        margin-top: -22px;
         padding: 0;
         border: 0;
         background: transparent;
+        color: var(--color-petal);
         cursor: pointer;
+        transition: color var(--menu-fade);
       }
 
       .header__toggle-bar {
-        display: block;
-        width: 100%;
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        width: 24px;
         height: 1px;
-        background: var(--color-petal);
-        transition: transform var(--transition), opacity var(--transition);
+        background: currentColor;
+        transition: transform var(--menu-fade);
       }
 
-      .header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
-      }
+      .header__toggle-bar:nth-child(1) { transform: translateY(-4px); }
+      .header__toggle-bar:nth-child(2) { transform: translateY(4px); }
 
-      .header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(2) {
-        opacity: 0;
-      }
-
-      .header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
-      }
+      .header--open .header__toggle-bar:nth-child(1) { transform: rotate(45deg); }
+      .header--open .header__toggle-bar:nth-child(2) { transform: rotate(-45deg); }
 
       .lang {
-        right: 58px;
+        z-index: 2;
+        top: 50%;
+        right: 14px;
+        margin-top: -18px;
+        transition: color var(--menu-fade);
       }
 
+      .header--open .header__toggle,
+      .header--open .lang {
+        color: var(--color-wine);
+      }
+
+      /* Full-screen menu that fades in over the page */
       .nav {
-        top: var(--space-header-h);
-        left: 0;
-        width: 100%;
-        max-height: 0;
-        overflow: hidden;
-        background: var(--color-wine);
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 32px;
+        padding: calc(var(--space-header-h) + 28px) 20px calc(24px + env(safe-area-inset-bottom));
+        overflow-y: auto;
+        background: rgba(255, 244, 242, 0.72);
+        opacity: 0;
         visibility: hidden;
-        transition: max-height 1.1s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 1.1s;
+        transition: opacity var(--menu-fade), visibility 0s linear 0.35s;
+      }
+
+      .nav::before {
+        content: "";
+        position: absolute;
+        top: calc(var(--space-header-h) - 1px);
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(78, 36, 40, 0.3);
       }
 
       .nav--open {
-        max-height: 260px;
+        opacity: 1;
         visibility: visible;
-        transition: max-height 1.1s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
+        transition: opacity var(--menu-fade), visibility 0s;
       }
 
       .nav__list {
         flex-direction: column;
         gap: 0;
-        padding: 12px 20px 20px;
       }
 
       .nav__link {
-        padding: 12px 0;
+        display: block;
+        padding: 1px 0;
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: 0;
+        text-transform: lowercase;
+        color: var(--color-wine);
+      }
+
+      .nav__link::first-letter {
+        text-transform: uppercase;
+      }
+
+      .nav__more {
+        display: block;
+      }
+
+      .nav__more a {
+        display: block;
+        width: fit-content;
+        padding: 4px 0;
+        font-family: var(--font-text);
+        font-weight: 300;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--color-wine);
+      }
+
+      .menu-open {
+        overflow: hidden;
+      }
+
+      /* The first view fills the whole screen */
+      .hero {
+        height: 100vh;
+        height: 100svh;
+        min-height: 420px;
       }
 
       .hero__logo {
-        top: 298px;
+        top: 50%;
       }
 
       .partners__logo--paroa { width: 169px; height: 43px; margin-top: 18px; }
@@ -779,7 +844,6 @@
         --lh-body: 30px;
         --fs-display: 46px;
         --lh-display: 49px;
-        --space-hero-h: 480px;
         --space-gutter: 20px;
         --space-gutter-r: 20px;
         --space-card-gap: 24px;
@@ -890,7 +954,6 @@
       <button class="header__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
         <span class="header__toggle-bar"></span>
         <span class="header__toggle-bar"></span>
-        <span class="header__toggle-bar"></span>
       </button>
 
       <nav class="nav" id="primary-nav" aria-label="Primary">
@@ -900,6 +963,10 @@
           <li class="nav__item"><a class="nav__link" href="#partners" data-i18n="nav.partners">PARTNERS</a></li>
           <li class="nav__item"><a class="nav__link" href="#contact" data-i18n="nav.contact">CONTACT</a></li>
         </ul>
+        <div class="nav__more">
+          <a href="https://www.instagram.com/thecuratedglass/" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:thecuratedglassnz@gmail.com">Email</a>
+        </div>
       </nav>
 
       <div class="lang" role="group" aria-label="Language">
@@ -1012,6 +1079,7 @@
     (function () {
       var toggle = document.querySelector('.header__toggle');
       var nav = document.getElementById('primary-nav');
+      var header = document.querySelector('.header');
       if (!toggle || !nav) return;
 
       function setOpen(open) {
@@ -1019,6 +1087,8 @@
         var es = document.documentElement.lang === 'es';
         toggle.setAttribute('aria-label', open ? (es ? 'Cerrar menú' : 'Close menu') : (es ? 'Abrir menú' : 'Open menu'));
         nav.classList.toggle('nav--open', open);
+        header.classList.toggle('header--open', open);
+        document.documentElement.classList.toggle('menu-open', open);
       }
 
       toggle.addEventListener('click', function () {
